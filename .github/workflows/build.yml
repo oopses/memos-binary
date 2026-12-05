@@ -16,11 +16,11 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: '1.27.0'
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Get Latest Tag
         id: version
@@ -38,15 +38,17 @@ jobs:
 
       - name: Install pnpm
         run: |
-          npm install -g pnpm
+          npm install -g pnpm@11.0.1
 
       - name: Build Frontend
         run: |
           cd memos/web
 
-          pnpm install
+          pnpm install --frozen-lockfile
 
-          pnpm build
+          # Upstream embeds server/frontend/dist (see server/frontend/frontend.go),
+          # so the release script must output there instead of web/dist.
+          pnpm release
 
       - name: Build Backend
         run: |
