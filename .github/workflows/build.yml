@@ -46,9 +46,9 @@ jobs:
 
           pnpm install --frozen-lockfile
 
-          # Upstream embeds server/frontend/dist (see server/frontend/frontend.go),
-          # so the release script must output there instead of web/dist.
-          pnpm release
+          # Build frontend and output to server/frontend/dist for Go embed.
+          # Note: pnpm release with --mode release had issues, using pnpm build instead.
+          pnpm build --outDir=../server/frontend/dist --emptyOutDir
 
       - name: Build Backend
         run: |
